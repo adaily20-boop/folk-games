@@ -570,7 +570,7 @@ const audio = {
   ctx: null, buf: null, on: store.get("sound", true),
   unlock() {
     if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } }
-    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    if (this.ctx.state !== "running") this.ctx.resume().catch(() => {}); /* iPhone 被來電、鎖屏打斷時是 "interrupted"，也要叫醒 */
   },
   ready() { return this.on && this.ctx && this.ctx.state === "running"; },
   tone(f, d = .12, type = "sine", v = .08, at = 0, f2 = 0) {
@@ -1122,7 +1122,8 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("keyup", e => { if (phase === "playing" && game?.keyup) game.keyup(e); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { voice.stop(); pause(); } });
-addEventListener("pointerdown", () => audio.unlock(), { once: true });
+/* iPhone 只認 touchend／click 這類點擊來開聲音，聲音被打斷後也要靠下一次點擊恢復，所以每次點都試（已經在播就不做事） */
+["pointerdown", "touchend", "click"].forEach(t => addEventListener(t, () => audio.unlock(), { passive: true }));
 
 window.Folk = {
   W, C,

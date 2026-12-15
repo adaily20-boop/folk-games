@@ -252,6 +252,13 @@ button:disabled{opacity:.45;cursor:default}
 :root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .sndrow .opt{margin:0;padding:0 12px;min-height:40px;font-size:14px}
 :root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) ~ .ibtn,:root[data-skin=temple][data-look=real] .ibtn{background:rgba(14,7,4,.7);color:var(--gold);border:1px solid var(--gline);box-shadow:none}
 
+/* 多語版的語言列（只有 build.py <id>:all 的頁面有） */
+.langrow{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 4px;margin:-6px 0 12px}
+.langrow .lg{background:none;border:0;border-bottom:2px solid transparent;padding:4px 8px 3px;font:700 14px/1.2 var(--font);color:inherit;opacity:.62;cursor:pointer}
+.langrow .lg[aria-pressed=true]{opacity:1;border-bottom-color:currentColor}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .langrow .lg{color:var(--gtext);opacity:.7}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .langrow .lg[aria-pressed=true]{color:var(--gold);opacity:1;border-bottom-color:var(--gold)}
+
 </style>
 </head>
 <body>
@@ -284,8 +291,11 @@ const C = {
   green: "#59b36b", green2: "#2f7d46", wood: "#a5643a", wood2: "#6e3d1f", stone: "#d8cdb6", stone2: "#b4a68a",
   white: "#ffffff", blue: "#2f6fd6", blue2: "#1d4aa0", pink: "#ff8fb0"
 };
-const SERIF = '"Noto Serif TC","Songti TC","PMingLiU",serif';
-const SANS = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+/* 外語版：建置時在殼層前面放 FOLK_LANG = { lang, serif, sans, ui: {中文原句: 譯文} }；中文版沒有，一律原樣 */
+const LANGX = typeof FOLK_LANG !== "undefined" ? FOLK_LANG : null;
+const tr = s => (LANGX && LANGX.ui && LANGX.ui[s]) || s;
+const SERIF = (LANGX && LANGX.serif) || '"Noto Serif TC","Songti TC","PMingLiU",serif';
+const SANS = (LANGX && LANGX.sans) || '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -331,6 +341,7 @@ function painter(ctx) {
     /* o: {serif, weight, align, base, stroke, lw} — 預設圓粗黑體，遊戲字一律加描邊更有份量 */
     text(s, x, y, size, color, o = {}) {
       ctx.font = `${o.weight ?? 900} ${size}px ${o.serif ? SERIF : SANS}`;
+      if (o.maxW) { const w = ctx.measureText(s).width; if (w > o.maxW) { size *= o.maxW / w; ctx.font = `${o.weight ?? 900} ${size}px ${o.serif ? SERIF : SANS}`; } }   /* 放不下就縮字（外語字串較長） */
       ctx.textAlign = o.align ?? "center";
       ctx.textBaseline = o.base ?? "middle";
       if (o.stroke) { ctx.lineWidth = o.lw ?? size / 4; ctx.strokeStyle = o.stroke; ctx.lineJoin = "round"; ctx.strokeText(s, x, y); }
@@ -537,7 +548,7 @@ const audio = {
   ctx: null, buf: null, on: store.get("sound", true),
   unlock() {
     if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } }
-    if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    if (this.ctx.state !== "running") this.ctx.resume().catch(() => {}); /* iPhone 被來電、鎖屏打斷時是 "interrupted"，也要叫醒 */
   },
   ready() { return this.on && this.ctx && this.ctx.state === "running"; },
   tone(f, d = .12, type = "sine", v = .08, at = 0, f2 = 0) {
@@ -697,11 +708,11 @@ function frame(now) {
     ctx.setTransform(kx, 0, 0, ky, 0, 0);
     if (phase !== "ready" && phase !== "idle") drawHud(g);
     if (phase === "count") drawCount(g);
-    if (phase === "timeup") drawBanner(g, "時間到！", "", phaseT, 1.3, C.white);
+    if (phase === "timeup") drawBanner(g, tr("時間到！"), "", phaseT, 1.3, C.white);
   } catch (err) {
     console.error(err);
     phase = "error";
-    card(`<h3>出錯了</h3><p class="lead">遊戲停住了，重新整理再試一次。</p><p class="toy">${esc(err.message)}</p><div class="row"><button class="go" id="hbtn">重新整理</button></div>`);
+    card(`<h3>${tr("出錯了")}</h3><p class="lead">${tr("遊戲停住了，重新整理再試一次。")}</p><p class="toy">${esc(err.message)}</p><div class="row"><button class="go" id="hbtn">${tr("重新整理")}</button></div>`);
     $("hbtn").onclick = reload;
   }
 }
@@ -709,7 +720,7 @@ function frame(now) {
 function drawCount(g) {
   const n = Math.floor(phaseT / .65);
   const t = (phaseT % .65) / .65;
-  const word = n < 3 ? String(3 - n) : (cur.go || "開始！");
+  const word = n < 3 ? String(3 - n) : (cur.go || tr("開始！"));
   const k = reduced ? 1 : n < 3 ? 1.6 - .6 * ease.back(Math.min(1, t * 2.2)) : ease.back(Math.min(1, t * 2.5));
   g.alpha(n < 3 ? 1 - Math.max(0, t - .7) / .3 : 1);
   g.save(W / 2, H * .44, n < 3 ? 0 : -.06, k);
@@ -844,16 +855,32 @@ const clips = {
   busy() { return performance.now() < this.until; },
   stop() { try { this.src?.stop(); } catch { /* 已經停了 */ } this.src = null; this.until = 0; }
 };
+/* 多語版（建置時放了 FOLK_LANGS）才有語言列：記住選擇後重新載入；網址帶 ?lang= 時改網址 */
+const LANG_NAMES = [["zh", "中文", "zh-Hant"], ["en", "English", "en"], ["ja", "日本語", "ja"], ["ko", "한국어", "ko"]];
+function langRow() {
+  if (typeof FOLK_LANGS === "undefined") return "";
+  const now = (LANGX && LANGX.lang) || "zh";
+  return `<div class="langrow" role="group" aria-label="Language">${LANG_NAMES.filter(([k]) => k === "zh" || FOLK_LANGS[k]).map(([k, n, hl]) => `<button class="lg" data-lang="${k}" lang="${hl}" aria-pressed="${k === now}">${n}</button>`).join("")}</div>`;
+}
+function bindLang() {
+  document.querySelectorAll(".langrow .lg").forEach(b => b.onclick = () => {
+    if (b.getAttribute("aria-pressed") === "true") return;
+    const k = b.dataset.lang;
+    store.set("lang", k);
+    if (/[?&]lang=/.test(location.search) || store.get("lang", null) !== k) { const u = new URL(location.href); u.searchParams.set("lang", k); location.replace(u.href); }
+    else location.reload();
+  });
+}
 function sndRow() {
-  return `<div class="row sndrow"><button class="opt" id="sndbtn" aria-pressed="${audio.on}">${audio.on ? "音效：開" : "音效：關"}</button>${cur?.voice && (voice.ok || clips.has(cur.id)) ? `<button class="opt" id="vobtn" aria-pressed="${voice.on}">${voice.on ? "旁白：開" : "旁白：關"}</button>` : ""}${haptic.ok ? `<button class="opt" id="vibbtn" aria-pressed="${haptic.on}">${haptic.on ? "震動：開" : "震動：關"}</button>` : ""}</div>`;
+  return `<div class="row sndrow"><button class="opt" id="sndbtn" aria-pressed="${audio.on}">${tr(audio.on ? "音效：開" : "音效：關")}</button>${cur?.voice && (voice.ok || clips.has(cur.id)) ? `<button class="opt" id="vobtn" aria-pressed="${voice.on}">${tr(voice.on ? "旁白：開" : "旁白：關")}</button>` : ""}${haptic.ok ? `<button class="opt" id="vibbtn" aria-pressed="${haptic.on}">${tr(haptic.on ? "震動：開" : "震動：關")}</button>` : ""}</div>`;
 }
 function bindSnd() {
   const b = $("sndbtn");
-  if (b) b.onclick = () => { audio.on = !audio.on; store.set("sound", audio.on); audio.unlock(); if (!audio.on) voice.stop(); b.textContent = audio.on ? "音效：開" : "音效：關"; b.setAttribute("aria-pressed", String(audio.on)); };
+  if (b) b.onclick = () => { audio.on = !audio.on; store.set("sound", audio.on); audio.unlock(); if (!audio.on) voice.stop(); b.textContent = tr(audio.on ? "音效：開" : "音效：關"); b.setAttribute("aria-pressed", String(audio.on)); };
   const o = $("vobtn");
-  if (o) o.onclick = () => { voice.on = !voice.on; store.set("voice", voice.on); voice.stop(); if (voice.on) cur?.voice?.test?.(apiVoice); o.textContent = voice.on ? "旁白：開" : "旁白：關"; o.setAttribute("aria-pressed", String(voice.on)); };
+  if (o) o.onclick = () => { voice.on = !voice.on; store.set("voice", voice.on); voice.stop(); if (voice.on) cur?.voice?.test?.(apiVoice); o.textContent = tr(voice.on ? "旁白：開" : "旁白：關"); o.setAttribute("aria-pressed", String(voice.on)); };
   const v = $("vibbtn");
-  if (v) v.onclick = () => { haptic.on = !haptic.on; store.set("vibrate", haptic.on); haptic.buzz(30); v.textContent = haptic.on ? "震動：開" : "震動：關"; v.setAttribute("aria-pressed", String(haptic.on)); };
+  if (v) v.onclick = () => { haptic.on = !haptic.on; store.set("vibrate", haptic.on); haptic.buzz(30); v.textContent = tr(haptic.on ? "震動：開" : "震動：關"); v.setAttribute("aria-pressed", String(haptic.on)); };
 }
 
 const apiVoice = {
@@ -908,7 +935,7 @@ function openGame(id) {
   phase = "ready"; elapsed = 0; left = d.length || 0; phaseT = 0; freezeT = 0;
   fit();
   try { game = d.create(makeApi(d)); game.layout?.(H); }
-  catch (err) { console.error(err); game = null; card(`<h3>出錯了</h3><p class="toy">${esc(err.message)}</p><div class="row"><button class="go" id="hbtn">重新整理</button></div>`); $("hbtn").onclick = reload; return; }
+  catch (err) { console.error(err); game = null; card(`<h3>${tr("出錯了")}</h3><p class="toy">${esc(err.message)}</p><div class="row"><button class="go" id="hbtn">${tr("重新整理")}</button></div>`); $("hbtn").onclick = reload; return; }
   intro();
   $("pause").hidden = true;
   lastT = performance.now();
@@ -917,17 +944,18 @@ function intro() {
   voice.stop();
   const d = cur;
   const best = store.get("best:" + d.id, null);
-  const mlabel = d.motion === "tilt" ? "開啟傾斜手機操作" : "開啟搖手機";
-  card(`<span class="tag">${esc(d.toyName)}</span><h3>${esc(d.name)}</h3>${d.choose ? "" : `<p class="lead">${esc(d.lead)}</p>`}
+  const mlabel = tr(d.motion === "tilt" ? "開啟傾斜手機操作" : "開啟搖手機");
+  card(`${langRow()}<span class="tag">${esc(d.toyName)}</span><h3>${esc(d.name)}</h3>${d.choose ? "" : `<p class="lead">${esc(d.lead)}</p>`}
     ${d.choose ? `<p class="pick-t">${esc(d.choose.title)}</p><div class="pick" id="pick">${d.choose.items.map(it => `<button class="pk" data-id="${esc(it.id)}" aria-pressed="false"><canvas width="168" height="168" aria-hidden="true"></canvas><b>${esc(it.name)}</b></button>`).join("")}</div><p class="pick-line" id="pickline"></p>` : ""}
     <ul class="how">${d.how.map((s, i) => `<li><b>${esc(d.icons?.[i] ?? "★")}</b>${esc(s)}</li>`).join("")}</ul>
     ${d.motion && !d.autoMotion && motion.supported(d.motion) ? `<button class="opt" id="mbtn">${mlabel}</button>` : ""}
-    ${best != null ? `<p class="best">最佳紀錄 ${esc(best)} ${esc(d.unit || "分")}</p>` : ""}
-    <div class="row"><button class="go" id="gobtn">${esc(d.go || "開始！")}</button></div>
+    ${best != null ? `<p class="best">${tr("最佳紀錄")} ${esc(best)} ${esc(d.unit || tr("分"))}</p>` : ""}
+    <div class="row"><button class="go" id="gobtn">${esc(d.go || tr("開始！"))}</button></div>
     ${sndRow()}
-    <p class="toy">實物入口：${esc(d.toy)}</p>`);
+    <p class="toy">${tr("實物入口：")}${esc(d.toy)}</p>`);
   $("gobtn").onclick = start;
   bindSnd();
+  bindLang();
   if (d.choose) {
     const items = d.choose.items;
     if (!items.some(it => it.id === choice)) choice = store.get("choice:" + d.id, items[0].id);
@@ -951,7 +979,7 @@ function intro() {
   if (m) m.onclick = async () => {
     audio.unlock();
     const ok = await motion.enable(d.motion);
-    m.textContent = ok ? (d.motion === "tilt" ? "已開啟傾斜，用手指也能玩" : "已開啟，搖或點都可以") : "這台裝置沒開放，請用手指玩";
+    m.textContent = tr(ok ? (d.motion === "tilt" ? "已開啟傾斜，用手指也能玩" : "已開啟，搖或點都可以") : "這台裝置沒開放，請用手指玩");
     m.disabled = true;
   };
 }
@@ -986,7 +1014,7 @@ function pause() {
   phase = "paused";
   voice.stop();
   game.pause?.();
-  card(`<h3>暫停</h3><p class="lead">${esc(cur.pauseLead || "時間和分數都還在。")}</p><div class="row"><button class="go" id="gobtn">繼續</button></div><div class="row" style="margin-top:12px"><button class="ghost" id="rbtn">重新開始</button></div>${sndRow()}`);
+  card(`<h3>${tr("暫停")}</h3><p class="lead">${esc(cur.pauseLead || tr("時間和分數都還在。"))}</p><div class="row"><button class="go" id="gobtn">${tr("繼續")}</button></div><div class="row" style="margin-top:12px"><button class="ghost" id="rbtn">${tr("重新開始")}</button></div>${sndRow()}`);
   $("gobtn").onclick = () => resume(was);
   $("rbtn").onclick = start;
   bindSnd();
@@ -1007,7 +1035,7 @@ function finish(r) {
   const better = scored && (prev == null || r.score > prev);
   if (better) store.set(key, r.score);
   audio.play(r.sound || (r.stamp ? "win" : "good"));
-  const unit = cur.unit || "分";
+  const unit = cur.unit || tr("分");
   endTimer = setTimeout(() => {
     if (phase !== "done") return;
     card(`${r.stamp ? `<div class="stamp">${esc(r.stamp)}</div>` : ""}${r.portrait ? `<canvas class="por" id="por" width="300" height="240" aria-hidden="true"></canvas>` : ""}<h3>${esc(r.title)}</h3>
@@ -1015,9 +1043,9 @@ function finish(r) {
       ${r.html || ""}
       ${scored ? `<p class="big" id="bigscore">0<small>${esc(unit)}</small></p>` : ""}
       <ul class="lines">${(r.lines || []).map(s => `<li>${esc(s)}</li>`).join("")}</ul>
-      ${scored ? `<p class="best">${better ? (prev == null ? "第一次紀錄" : `<b>新紀錄！</b>　上次最佳 ${esc(prev)} ${esc(unit)}`) : `最佳紀錄 ${esc(prev)} ${esc(unit)}`}</p>` : ""}
-      <div class="row"><button class="go" id="gobtn">${esc(r.again || "再玩一次")}</button></div>
-      ${cur.choose ? `<div class="row" style="margin-top:12px"><button class="ghost" id="cbtn">${esc(cur.choose.again || "換一個")}</button></div>` : ""}
+      ${scored ? `<p class="best">${better ? (prev == null ? tr("第一次紀錄") : `<b>${tr("新紀錄！")}</b>　${tr("上次最佳")} ${esc(prev)} ${esc(unit)}`) : `${tr("最佳紀錄")} ${esc(prev)} ${esc(unit)}`}</p>` : ""}
+      <div class="row"><button class="go" id="gobtn">${esc(r.again || tr("再玩一次"))}</button></div>
+      ${cur.choose ? `<div class="row" style="margin-top:12px"><button class="ghost" id="cbtn">${esc(cur.choose.again || tr("換一個"))}</button></div>` : ""}
       ${sndRow()}`, "end");
     $("gobtn").onclick = start;
     if ($("cbtn")) $("cbtn").onclick = () => { phase = "ready"; fx.clear(); intro(); };
@@ -1072,7 +1100,8 @@ document.addEventListener("keydown", e => {
 });
 document.addEventListener("keyup", e => { if (phase === "playing" && game?.keyup) game.keyup(e); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) { voice.stop(); pause(); } });
-addEventListener("pointerdown", () => audio.unlock(), { once: true });
+/* iPhone 只認 touchend／click 這類點擊來開聲音，聲音被打斷後也要靠下一次點擊恢復，所以每次點都試（已經在播就不做事） */
+["pointerdown", "touchend", "click"].forEach(t => addEventListener(t, () => audio.unlock(), { passive: true }));
 
 window.Folk = {
   W, C,
