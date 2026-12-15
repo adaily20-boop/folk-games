@@ -791,12 +791,42 @@ function card(html, kind = "menu") {
   void card.offsetWidth;
   card.style.animation = "";
 }
-/* 震動：Android Chrome 支援；iPhone Safari 不支援網頁震動，按鈕不會出現 */
+/* 震動：Android 等手機用 navigator.vibrate（大港挑戰賽也是這個）；iPhone 沒有這個功能，
+   改借 iOS 系統開關（<input type=checkbox switch>）被切換時的「噠」一下。
+   這招在 Safari 17.4～26.4 有效，26.5 起被 Apple 擋掉，所以新版 Safari 不開（按鈕也不出現） */
+const SAFARI_V = (() => { const m = typeof navigator !== "undefined" && String(navigator.userAgent).match(/Version\/(\d+)\.(\d+)/); return m ? +m[1] + +m[2] / 100 : 0; })();
 const haptic = {
-  ok: typeof navigator !== "undefined" && typeof navigator.vibrate === "function",
+  vib: typeof navigator !== "undefined" && typeof navigator.vibrate === "function",
+  sw: false, lab: null,
   on: store.get("vibrate", true),
-  buzz(p) { if (!this.on || !this.ok) return; try { navigator.vibrate(p); } catch { /* 被瀏覽器擋下就算了 */ } }
+  get ok() { return this.vib || this.sw; },
+  tick() {
+    try {
+      if (!this.lab) {
+        const l = document.createElement("label"), i = document.createElement("input");
+        i.type = "checkbox"; i.setAttribute("switch", ""); i.tabIndex = -1;
+        l.setAttribute("aria-hidden", "true"); l.style.display = "none";
+        l.appendChild(i); document.body.appendChild(l); this.lab = l;
+      }
+      this.lab.click();
+    } catch { /* 不支援就算了 */ }
+  },
+  buzz(p) {
+    if (!this.on || !this.ok) return;
+    const a = [].concat(p).map(n => +n || 0);
+    if (this.vib) {
+      /* 少於 18 毫秒很多手機感覺不到，拉到 18（跟大港挑戰賽最短的一樣） */
+      try { navigator.vibrate(a.map((d, i) => i % 2 ? d : Math.max(18, d))); } catch { /* 被瀏覽器擋下就算了 */ }
+      return;
+    }
+    /* iPhone 只能「噠」一下：圖樣裡有幾段震動就噠幾下（最多三下） */
+    for (let i = 0, t = 0; i < a.length && i < 5; i += 2) {
+      if (t === 0) this.tick(); else setTimeout(() => this.tick(), t);
+      t += a[i] + (a[i + 1] || 0) + 40;
+    }
+  }
 };
+haptic.sw = !haptic.vib && typeof HTMLInputElement !== "undefined" && "switch" in HTMLInputElement.prototype && (SAFARI_V === 0 || SAFARI_V < 26.05);
 /* 旁白：用手機／瀏覽器內建語音（iPhone、Android、Chrome、Edge 都有粵語與國語聲音），不用額外下載音檔 */
 const voice = {
   ok: typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function",
