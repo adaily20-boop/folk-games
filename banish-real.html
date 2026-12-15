@@ -92,34 +92,34 @@ button:disabled{opacity:.45;cursor:default}
 :root[data-skin=neon] .ibtn{background:rgba(20,10,34,.85);color:var(--nteal);border:2px solid var(--nteal);box-shadow:0 0 12px rgba(47,243,224,.5)}
 
 /* ---------- 港街寫實（data-look=real，退散符寫實版）：照片場景上的深色煙燻玻璃、細霓虹線、紅印章；不用卡通粗框與亮黃大鈕 ---------- */
-:root[data-look=real]{--rtext:#ece2e7;--rdim:#a99ba6;--rpink:#ff6fa6;--rwarm:#ffc98a;--rseal:#a3201a}
-:root[data-look=real] .ov{background:linear-gradient(180deg,rgba(6,3,8,.05),rgba(6,3,8,.35) 45%,rgba(6,3,8,.6));-webkit-backdrop-filter:none;backdrop-filter:none}
-:root[data-look=real] .card{background:linear-gradient(180deg,rgba(14,8,16,.62),rgba(10,6,12,.66) 50%,rgba(8,5,10,.74));color:var(--rtext);border:1px solid rgba(255,111,166,.5);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 22px rgba(255,61,139,.18),0 22px 50px rgba(0,0,0,.6);animation:rise .4s ease-out both}
-:root[data-look=real] .card .lead,:root[data-look=real] .pick-t,:root[data-look=real] .how li{text-shadow:0 1px 3px rgba(0,0,0,.85)}
-:root[data-look=real] .card h3{font:900 clamp(28px,8.6vw,38px)/1.15 var(--serif);color:#fff0f6;letter-spacing:.14em;text-shadow:0 0 2px #fff,0 0 8px rgba(255,61,139,.9),0 0 22px rgba(255,61,139,.55)}
-:root[data-look=real] .card .tag{background:rgba(47,243,224,.05);color:#a6f4ec;border:1px solid rgba(47,243,224,.55);border-radius:3px;box-shadow:none;font:700 12px/1.6 var(--serif);letter-spacing:.24em;padding:1px 10px}
-:root[data-look=real] .card .lead,:root[data-look=real] .pick-t{color:var(--rtext)}
-:root[data-look=real] .pick-t{font:700 18px/1.4 var(--serif);letter-spacing:.16em}
-:root[data-look=real] .pk{background:rgba(12,7,14,.55);color:var(--rtext);border:1px solid rgba(255,255,255,.12);border-radius:8px;box-shadow:none;padding:6px 2px 8px}
-:root[data-look=real] .pk b{font:700 14px/1.3 var(--serif);letter-spacing:.04em}
-:root[data-look=real] .pk[aria-pressed=true]{background:rgba(255,61,139,.08);border-color:rgba(255,111,166,.95);box-shadow:0 0 0 1px rgba(255,111,166,.45),0 0 16px rgba(255,61,139,.35);transform:none}
-:root[data-look=real] .pk[aria-pressed=true] b{color:#fff0f6;text-shadow:0 0 8px rgba(255,61,139,.7)}
-:root[data-look=real] .pick-line,:root[data-look=real] .quote{color:var(--rwarm);text-shadow:none;font-family:var(--serif);font-weight:700}
-:root[data-look=real] .how{gap:0;margin-bottom:14px}
-:root[data-look=real] .how li{background:none;border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0;padding:8px 4px;font-size:14px;color:var(--rtext);font-weight:500}
-:root[data-look=real] .how li:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
-:root[data-look=real] .how li b{border:0;border-radius:5px;background:radial-gradient(circle at 38% 32%,#c8342b,#8a1913 72%);color:#f7e7d9;font-family:var(--serif);box-shadow:inset 0 0 0 2px rgba(247,231,217,.32);transform:rotate(-5deg)}
-:root[data-look=real] .toy,:root[data-look=real] .best{color:var(--rdim);font-weight:500}
-:root[data-look=real] .best b{background:none;border:1px solid rgba(255,201,138,.6);color:var(--rwarm);box-shadow:none;animation:none;transform:none}
-:root[data-look=real] .go{background:rgba(255,61,139,.07);color:#fff0f6;border:2px solid rgba(255,120,170,.95);border-radius:12px;font:900 28px/1 var(--serif);letter-spacing:.32em;padding:0 22px 0 32px;text-shadow:0 0 3px #fff,0 0 12px rgba(255,61,139,.9);box-shadow:0 0 12px rgba(255,61,139,.55),inset 0 0 12px rgba(255,61,139,.3);animation:hum 2.6s ease-in-out infinite}
-:root[data-look=real] .go:active{background:rgba(255,61,139,.2);transform:translateY(2px);animation:none}
-:root[data-look=real] .sndrow{gap:8px;flex-wrap:nowrap}
-:root[data-look=real] .sndrow .opt{margin:0;padding:0 12px;min-height:40px;font-size:14px}
-:root[data-look=real] .ghost,:root[data-look=real] .opt{background:rgba(255,255,255,.04);color:var(--rtext);border:1px solid rgba(255,255,255,.22);border-radius:10px;box-shadow:none;font:700 15px/1 var(--serif);min-height:44px}
-:root[data-look=real] .big{color:#fff0f6;text-shadow:0 0 4px #fff,0 0 18px rgba(255,61,139,.8)}
-:root[data-look=real] .lines li{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:var(--rtext);font-weight:700}
-:root[data-look=real] .stamp{background:radial-gradient(circle at 40% 35%,#c8342b,#8a1913 75%);color:#f7e7d9;border:0;border-radius:6px;box-shadow:inset 0 0 0 3px rgba(247,231,217,.55),inset 0 0 0 6px #9a1c15,0 4px 12px rgba(0,0,0,.5)}
-:root[data-look=real] .ibtn{background:rgba(10,6,12,.72);color:var(--rtext);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+:root[data-skin=neon][data-look=real]{--rtext:#ece2e7;--rdim:#a99ba6;--rpink:#ff6fa6;--rwarm:#ffc98a;--rseal:#a3201a}
+:root[data-skin=neon][data-look=real] .ov{background:linear-gradient(180deg,rgba(6,3,8,.05),rgba(6,3,8,.35) 45%,rgba(6,3,8,.6));-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-skin=neon][data-look=real] .card{background:linear-gradient(180deg,rgba(14,8,16,.62),rgba(10,6,12,.66) 50%,rgba(8,5,10,.74));color:var(--rtext);border:1px solid rgba(255,111,166,.5);border-radius:14px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 22px rgba(255,61,139,.18),0 22px 50px rgba(0,0,0,.6);animation:rise .4s ease-out both}
+:root[data-skin=neon][data-look=real] .card .lead,:root[data-skin=neon][data-look=real] .pick-t,:root[data-skin=neon][data-look=real] .how li{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+:root[data-skin=neon][data-look=real] .card h3{font:900 clamp(28px,8.6vw,38px)/1.15 var(--serif);color:#fff0f6;letter-spacing:.14em;text-shadow:0 0 2px #fff,0 0 8px rgba(255,61,139,.9),0 0 22px rgba(255,61,139,.55)}
+:root[data-skin=neon][data-look=real] .card .tag{background:rgba(47,243,224,.05);color:#a6f4ec;border:1px solid rgba(47,243,224,.55);border-radius:3px;box-shadow:none;font:700 12px/1.6 var(--serif);letter-spacing:.24em;padding:1px 10px}
+:root[data-skin=neon][data-look=real] .card .lead,:root[data-skin=neon][data-look=real] .pick-t{color:var(--rtext)}
+:root[data-skin=neon][data-look=real] .pick-t{font:700 18px/1.4 var(--serif);letter-spacing:.16em}
+:root[data-skin=neon][data-look=real] .pk{background:rgba(12,7,14,.55);color:var(--rtext);border:1px solid rgba(255,255,255,.12);border-radius:8px;box-shadow:none;padding:6px 2px 8px}
+:root[data-skin=neon][data-look=real] .pk b{font:700 14px/1.3 var(--serif);letter-spacing:.04em}
+:root[data-skin=neon][data-look=real] .pk[aria-pressed=true]{background:rgba(255,61,139,.08);border-color:rgba(255,111,166,.95);box-shadow:0 0 0 1px rgba(255,111,166,.45),0 0 16px rgba(255,61,139,.35);transform:none}
+:root[data-skin=neon][data-look=real] .pk[aria-pressed=true] b{color:#fff0f6;text-shadow:0 0 8px rgba(255,61,139,.7)}
+:root[data-skin=neon][data-look=real] .pick-line,:root[data-skin=neon][data-look=real] .quote{color:var(--rwarm);text-shadow:none;font-family:var(--serif);font-weight:700}
+:root[data-skin=neon][data-look=real] .how{gap:0;margin-bottom:14px}
+:root[data-skin=neon][data-look=real] .how li{background:none;border:0;border-top:1px solid rgba(255,255,255,.1);border-radius:0;padding:8px 4px;font-size:14px;color:var(--rtext);font-weight:500}
+:root[data-skin=neon][data-look=real] .how li:last-child{border-bottom:1px solid rgba(255,255,255,.08)}
+:root[data-skin=neon][data-look=real] .how li b{border:0;border-radius:5px;background:radial-gradient(circle at 38% 32%,#c8342b,#8a1913 72%);color:#f7e7d9;font-family:var(--serif);box-shadow:inset 0 0 0 2px rgba(247,231,217,.32);transform:rotate(-5deg)}
+:root[data-skin=neon][data-look=real] .toy,:root[data-skin=neon][data-look=real] .best{color:var(--rdim);font-weight:500}
+:root[data-skin=neon][data-look=real] .best b{background:none;border:1px solid rgba(255,201,138,.6);color:var(--rwarm);box-shadow:none;animation:none;transform:none}
+:root[data-skin=neon][data-look=real] .go{background:rgba(255,61,139,.07);color:#fff0f6;border:2px solid rgba(255,120,170,.95);border-radius:12px;font:900 28px/1 var(--serif);letter-spacing:.32em;padding:0 22px 0 32px;text-shadow:0 0 3px #fff,0 0 12px rgba(255,61,139,.9);box-shadow:0 0 12px rgba(255,61,139,.55),inset 0 0 12px rgba(255,61,139,.3);animation:hum 2.6s ease-in-out infinite}
+:root[data-skin=neon][data-look=real] .go:active{background:rgba(255,61,139,.2);transform:translateY(2px);animation:none}
+:root[data-skin=neon][data-look=real] .sndrow{gap:8px;flex-wrap:nowrap}
+:root[data-skin=neon][data-look=real] .sndrow .opt{margin:0;padding:0 12px;min-height:40px;font-size:14px}
+:root[data-skin=neon][data-look=real] .ghost,:root[data-skin=neon][data-look=real] .opt{background:rgba(255,255,255,.04);color:var(--rtext);border:1px solid rgba(255,255,255,.22);border-radius:10px;box-shadow:none;font:700 15px/1 var(--serif);min-height:44px}
+:root[data-skin=neon][data-look=real] .big{color:#fff0f6;text-shadow:0 0 4px #fff,0 0 18px rgba(255,61,139,.8)}
+:root[data-skin=neon][data-look=real] .lines li{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);color:var(--rtext);font-weight:700}
+:root[data-skin=neon][data-look=real] .stamp{background:radial-gradient(circle at 40% 35%,#c8342b,#8a1913 75%);color:#f7e7d9;border:0;border-radius:6px;box-shadow:inset 0 0 0 3px rgba(247,231,217,.55),inset 0 0 0 6px #9a1c15,0 4px 12px rgba(0,0,0,.5)}
+:root[data-skin=neon][data-look=real] .ibtn{background:rgba(10,6,12,.72);color:var(--rtext);border:1px solid rgba(255,255,255,.3);box-shadow:none}
 @keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 @keyframes hum{0%,100%{box-shadow:0 0 12px rgba(255,61,139,.55),inset 0 0 12px rgba(255,61,139,.3)}50%{box-shadow:0 0 18px rgba(255,61,139,.75),inset 0 0 14px rgba(255,61,139,.4)}}
 
@@ -214,6 +214,43 @@ button:disabled{opacity:.45;cursor:default}
 .qj .qj-main p+p{margin-top:6px}
 .yjlog{margin:6px 0 0;padding:0 0 0 2px;list-style:none;font-size:14px;line-height:1.7}
 .yjlog b{display:inline-block;width:42px;color:#8a5a2a;font-family:var(--serif)}
+/* 易經結果頁 v0.3：現代版型（現在的情況 → 關鍵爻 → 分項 → 走向 → 建議 → 原文折起來） */
+.qj .yjwhy{font-size:14px;margin:0 0 2px;padding:6px 10px;background:rgba(138,90,42,.08);border-radius:6px}
+.qj .yjm{font-size:15px;line-height:1.7;font-weight:500;color:#5a3a22;background:rgba(255,255,255,.55);border-left:3px solid rgba(138,90,42,.4);padding:6px 10px;margin:8px 0 0;border-radius:0 6px 6px 0}
+.yjarea{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 2px}
+.yjarea div{background:#fffaf0;border:1px solid rgba(200,16,46,.22);border-radius:8px;padding:8px 10px}
+.yjarea b{display:block;font:900 14px/1.3 var(--serif);color:var(--tred,#c8102e);letter-spacing:.2em;margin-bottom:3px}
+.yjarea span{display:block;font-size:14.5px;line-height:1.55}
+.qj .yjtips{margin:4px 0 0;padding:0 0 0 1.3em}
+.qj .yjtips li{font-size:16px;line-height:1.6;font-weight:700;margin:3px 0;color:var(--tred2,#8f0b1f)}
+.qj .yjtips li::marker{color:var(--tred,#c8102e)}
+.qj dl.yjorig dd{margin:4px 0 8px}
+.qj dl.yjorig dd p{font-size:15px;line-height:1.7;margin:2px 0}
+.qj dl.yjorig dd p.yjo{font-size:16px}
+
+/* ---------- 廟宇寫實（skin=temple＋look=real，擲筊、易經）：選單與暫停＝深色漆面玻璃、細金線、紅漆按鈕；結算維持籤詩紙／卦紙 ---------- */
+:root[data-skin=temple][data-look=real]{--gline:rgba(226,184,98,.55);--gtext:#f0e2c8;--gdim:#bba88a;--gold:#e9c27a}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]){background:linear-gradient(180deg,rgba(8,4,2,.12),rgba(8,4,2,.42) 45%,rgba(8,4,2,.68));-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .card{background:linear-gradient(180deg,rgba(26,12,6,.6),rgba(14,7,4,.7) 55%,rgba(10,5,3,.78));background-image:none;color:var(--gtext);border:1px solid var(--gline);border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 4px rgba(10,5,3,.35),inset 0 0 0 5px rgba(226,184,98,.22),0 24px 50px rgba(0,0,0,.6);animation:rise .4s ease-out both}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .card h3{color:#f3d796;letter-spacing:.16em;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 18px rgba(255,168,64,.35)}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .card .tag{background:rgba(226,184,98,.06);color:var(--gold);border:1px solid var(--gline);border-radius:3px;font:700 12px/1.6 var(--serif);letter-spacing:.24em;padding:1px 10px}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .card .lead,:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .pick-t,:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .how li{color:var(--gtext);text-shadow:0 1px 3px rgba(0,0,0,.85)}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .pick-t{font:700 18px/1.4 var(--serif);letter-spacing:.16em}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .pk{background:rgba(10,5,3,.55);color:var(--gtext);border:1px solid rgba(226,184,98,.28);border-radius:8px;box-shadow:none}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .pk b{color:var(--gtext)}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .pk[aria-pressed=true]{background:rgba(160,24,30,.28);color:#fff3da;border-color:rgba(233,194,122,.95);box-shadow:0 0 0 1px rgba(233,194,122,.4),0 0 16px rgba(255,170,70,.3);transform:none}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .pick-line,:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .quote{color:var(--gold);text-shadow:none}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .how{gap:0;margin-bottom:14px}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .how li{background:none;border:0;border-top:1px solid rgba(226,184,98,.16);border-radius:0;padding:8px 4px;font-size:14px;font-weight:500}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .how li:last-child{border-bottom:1px solid rgba(226,184,98,.16)}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .how li b{border:0;border-radius:5px;background:radial-gradient(circle at 38% 32%,#c8342b,#8a1913 72%);color:#f7e7d9;box-shadow:inset 0 0 0 2px rgba(247,231,217,.32);transform:rotate(-5deg)}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .toy,:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .best{color:var(--gdim);font-weight:500}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .go{background:linear-gradient(180deg,#b3202a,#7a0d16 70%,#5e0812);color:#f6dfa6;border:1px solid rgba(240,200,120,.85);border-radius:10px;letter-spacing:.2em;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,220,160,.35),0 0 0 3px rgba(10,5,3,.5),0 0 18px rgba(255,150,60,.25);animation:none}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .go:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,220,160,.2),0 0 0 3px rgba(10,5,3,.5)}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .ghost,:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .opt{background:rgba(10,5,3,.45);color:var(--gtext);border:1px solid rgba(226,184,98,.4);border-radius:10px;box-shadow:none;font:700 15px/1 var(--serif);min-height:44px}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .sndrow{gap:8px;flex-wrap:nowrap}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) .sndrow .opt{margin:0;padding:0 12px;min-height:40px;font-size:14px}
+:root[data-skin=temple][data-look=real] .ov:not([data-kind=end]) ~ .ibtn,:root[data-skin=temple][data-look=real] .ibtn{background:rgba(14,7,4,.7);color:var(--gold);border:1px solid var(--gline);box-shadow:none}
 
 </style>
 </head>
@@ -711,7 +748,8 @@ function drawHud(g) {
   }
 }
 
-function card(html) {
+function card(html, kind = "menu") {
+  $("ov").dataset.kind = kind;   /* menu（開始、選擇、暫停、出錯）或 end（結算）：寫實皮的選單用玻璃，結算用紙 */
   $("ovcard").innerHTML = html;
   $("ov").hidden = false;
   $("ov").scrollTop = 0;
@@ -948,7 +986,7 @@ function pause() {
   phase = "paused";
   voice.stop();
   game.pause?.();
-  card(`<h3>暫停</h3><p class="lead">時間和分數都還在。</p><div class="row"><button class="go" id="gobtn">繼續</button></div><div class="row" style="margin-top:12px"><button class="ghost" id="rbtn">重新開始</button></div>${sndRow()}`);
+  card(`<h3>暫停</h3><p class="lead">${esc(cur.pauseLead || "時間和分數都還在。")}</p><div class="row"><button class="go" id="gobtn">繼續</button></div><div class="row" style="margin-top:12px"><button class="ghost" id="rbtn">重新開始</button></div>${sndRow()}`);
   $("gobtn").onclick = () => resume(was);
   $("rbtn").onclick = start;
   bindSnd();
@@ -980,7 +1018,7 @@ function finish(r) {
       ${scored ? `<p class="best">${better ? (prev == null ? "第一次紀錄" : `<b>新紀錄！</b>　上次最佳 ${esc(prev)} ${esc(unit)}`) : `最佳紀錄 ${esc(prev)} ${esc(unit)}`}</p>` : ""}
       <div class="row"><button class="go" id="gobtn">${esc(r.again || "再玩一次")}</button></div>
       ${cur.choose ? `<div class="row" style="margin-top:12px"><button class="ghost" id="cbtn">${esc(cur.choose.again || "換一個")}</button></div>` : ""}
-      ${sndRow()}`);
+      ${sndRow()}`, "end");
     $("gobtn").onclick = start;
     if ($("cbtn")) $("cbtn").onclick = () => { phase = "ready"; fx.clear(); intro(); };
     bindSnd();
