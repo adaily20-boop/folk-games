@@ -33,11 +33,14 @@
 <div class="item"><div class="no">4</div><div class="txt"><b>按下 0.3 秒後才震</b><small>動畫途中（例如筊杯落地）用的是這種</small></div><button id="b4">試試</button></div>
 <div class="item"><div class="no">5</div><div class="txt"><b>連震三下</b><small>點一下，間隔 0.12 秒連續三下</small></div><button id="b5">試試</button></div>
 
+<div class="item"><div class="no">6</div><div class="txt"><b>賽車遊戲同款</b><small>和「大港挑戰賽」一模一樣的震動寫法（也是我們遊戲現在用的）</small></div><button id="b6">試試</button></div>
+<div class="item"><div class="no">7</div><div class="txt"><b>賽車同款・長震 0.4 秒</b><small>同上，只是震久一點，比較好感覺</small></div><button id="b7">試試</button></div>
+
 <p class="note">靜音開關不影響震動；如果 1 號也不震，到「設定 › 聲音與觸覺 › 系統觸覺回饋」打開再試。</p>
 
 <script>
   const ua = navigator.userAgent, sv = (ua.match(/Version\/([\d.]+)/) || [])[1], ios = (ua.match(/OS (\d+[_\d]*) like Mac/) || [])[1];
-  document.getElementById("ver").textContent = "瀏覽器：" + (sv ? "Safari " + sv : "非 Safari") + (ios ? "　系統回報：iOS " + ios.replace(/_/g, ".") : "") + (typeof navigator.vibrate === "function" ? "　（這支手機支援一般震動）" : "");
+  document.getElementById("ver").textContent = "瀏覽器：" + (sv ? "Safari " + sv : "非 Safari") + (ios ? "　系統回報：iOS " + ios.replace(/_/g, ".") : "") + "";
   /* iOS 18 起，網頁上的系統開關被切換時會輕震；用一個看不見的開關來借這個震動 */
   function tick() {
     const l = document.createElement("label"), i = document.createElement("input");
@@ -45,10 +48,15 @@
     l.setAttribute("aria-hidden", "true"); l.style.display = "none";
     l.appendChild(i); document.body.appendChild(l); l.click(); l.remove();
   }
+  let gameVib = "沒設定過（預設開）"; try { const v = localStorage.getItem("qwf-folk:vibrate"); if (v !== null) gameVib = JSON.parse(v) ? "開" : "關"; } catch (e) {}
+  document.getElementById("ver").innerHTML += "<br>一般震動功能（賽車用的）：" + (typeof navigator.vibrate === "function" ? "有" : "沒有") + "<br>民俗遊戲裡的震動設定：" + gameVib;
+  const vib = p => { let r = "沒有這個功能"; if (typeof navigator.vibrate === "function") { try { r = navigator.vibrate(p) ? "已送出" : "被擋下"; } catch (e) { r = "出錯"; } } return r; };
   const mark = id => document.getElementById(id).closest(".item").classList.add("done");
   document.getElementById("b2").addEventListener("click", () => { tick(); mark("b2"); });
   document.getElementById("b3").addEventListener("pointerdown", () => { tick(); mark("b3"); });
   document.getElementById("b4").addEventListener("click", () => { mark("b4"); setTimeout(tick, 300); });
+  document.getElementById("b6").addEventListener("click", e => { mark("b6"); e.target.textContent = vib([38, 24, 49]); });
+  document.getElementById("b7").addEventListener("click", e => { mark("b7"); e.target.textContent = vib(400); });
   document.getElementById("b5").addEventListener("click", () => { mark("b5"); tick(); setTimeout(tick, 120); setTimeout(tick, 240); });
 </script>
 </body>
