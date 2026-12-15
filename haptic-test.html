@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>iPhone 震動測試</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 20px 16px 40px; background: #1b1412; color: #f3e6cf; font: 16px/1.5 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 6px 0; color: #d8c7aa; }
+  .ver { font-size: 13px; color: #a89478; margin-bottom: 16px; }
+  .item { display: flex; align-items: center; gap: 12px; margin: 12px 0; padding: 14px; border-radius: 14px; background: #2a201c; border: 1px solid #4a3a30; }
+  .no { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #b8322a; color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 18px; }
+  .txt { flex: 1; }
+  .txt b { display: block; font-size: 17px; }
+  .txt small { color: #a89478; }
+  button { flex: none; min-width: 84px; padding: 12px 14px; border-radius: 12px; border: 0; background: #e4b65a; color: #2a1a10; font: 800 16px/1 inherit; touch-action: manipulation; }
+  button:active { transform: scale(.96); }
+  input[switch] { transform: scale(1.4); margin-right: 10px; }
+  .done { outline: 2px solid #e4b65a; }
+  .note { margin-top: 18px; font-size: 14px; color: #a89478; }
+</style>
+</head>
+<body>
+<h1>iPhone 震動測試</h1>
+<p>每一項按一下，感覺手機有沒有「噠」一下輕震。記下哪幾號有震，回傳號碼就好。</p>
+<div class="ver" id="ver"></div>
+
+<div class="item"><div class="no">1</div><div class="txt"><b>直接撥開關</b><small>系統內建開關；這個不震代表手機的「系統觸覺回饋」關著</small></div><label><input type="checkbox" switch></label></div>
+<div class="item"><div class="no">2</div><div class="txt"><b>點按鈕（放開時）</b><small>手指放開才觸發</small></div><button id="b2">試試</button></div>
+<div class="item"><div class="no">3</div><div class="txt"><b>手指一碰到就震</b><small>遊戲拍打時用的是這種</small></div><button id="b3">試試</button></div>
+<div class="item"><div class="no">4</div><div class="txt"><b>按下 0.3 秒後才震</b><small>動畫途中（例如筊杯落地）用的是這種</small></div><button id="b4">試試</button></div>
+<div class="item"><div class="no">5</div><div class="txt"><b>連震三下</b><small>點一下，間隔 0.12 秒連續三下</small></div><button id="b5">試試</button></div>
+
+<p class="note">靜音開關不影響震動；如果 1 號也不震，到「設定 › 聲音與觸覺 › 系統觸覺回饋」打開再試。</p>
+
+<script>
+  const ua = navigator.userAgent, sv = (ua.match(/Version\/([\d.]+)/) || [])[1], ios = (ua.match(/OS (\d+[_\d]*) like Mac/) || [])[1];
+  document.getElementById("ver").textContent = "瀏覽器：" + (sv ? "Safari " + sv : "非 Safari") + (ios ? "　系統回報：iOS " + ios.replace(/_/g, ".") : "") + (typeof navigator.vibrate === "function" ? "　（這支手機支援一般震動）" : "");
+  /* iOS 18 起，網頁上的系統開關被切換時會輕震；用一個看不見的開關來借這個震動 */
+  function tick() {
+    const l = document.createElement("label"), i = document.createElement("input");
+    i.type = "checkbox"; i.setAttribute("switch", "");
+    l.setAttribute("aria-hidden", "true"); l.style.display = "none";
+    l.appendChild(i); document.body.appendChild(l); l.click(); l.remove();
+  }
+  const mark = id => document.getElementById(id).closest(".item").classList.add("done");
+  document.getElementById("b2").addEventListener("click", () => { tick(); mark("b2"); });
+  document.getElementById("b3").addEventListener("pointerdown", () => { tick(); mark("b3"); });
+  document.getElementById("b4").addEventListener("click", () => { mark("b4"); setTimeout(tick, 300); });
+  document.getElementById("b5").addEventListener("click", () => { mark("b5"); tick(); setTimeout(tick, 120); setTimeout(tick, 240); });
+</script>
+</body>
+</html>
